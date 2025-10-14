@@ -1,0 +1,86 @@
+---
+title: "Analisis de datos"
+format: html
+editor_options: 
+  chunk_output_type: console
+---
+
+## Quarto
+
+Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
+
+## Running Code
+
+When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
+
+#librerias
+```{r}
+library(googlesheets4)
+library(tidyverse)
+```
+
+#extracion de datos
+
+
+
+# Modelo?
+
+>.Diseño factorial en bloques completos al azar
+
+$$ tubdw = \mu + riego + genotipo + riego*genotipo + bloque + e$$
+ 
+ En ciencias agrarias usamos el pvalue < 0.05. 
+ y eb medicina pevalue < 0.01
+ 
+ 
+```{r}
+ md <- aov(tubdw ~ riego + geno + riego*geno + bloque, data = fb) 
+anova(md)
+```
+
+# Corregir base de datos
+
+```{r}
+fb <- gs %>%
+  range_read("fb") %>% 
+  mutate(
+    riego = as.factor(riego),
+    geno = as.factor(geno)
+    block = as.factor(block)
+    bloque = as.factor(bloque)
+  )
+
+fb <- gs %>%
+  range_read("fb") %>% 
+  mutate(across(1;4, ~as.factor(.)))
+
+str(fb)
+```
+
+
+```{r}
+md <- aov(lfa ~ riego + geno + riego*geno + bloque, data = fb)
+anova(md)
+
+plot(md)
+```
+
+# Comparacion de medias
+
+```{r}
+library(emmeans)
+
+# comparacion de medias de geno dentro de cada nivel de riego
+emm <- emmeans(md, ~ geno | riego)
+
+emm
+
+# letras de significancia (grupos homogeneos)
+cld_let <-. multcomp::cld()
+
+
+
+
+
+```
+

@@ -23,4 +23,56 @@ You can add options to executable code like this
 2 * 2
 ```
 
-The `echo: false` option disables the printing of code (only output is displayed).
+The `echo: false` option disables the printing of code (only output is
+displayed).
+
+# Diseño experimentales
+
+## DCA
+
+Factor dosis de fertilizacion nitrogenada kg/ha
+0 testigo
+50
+100
+diseño DCA
+Repeticiones 5
+UE 3 dosis por 5 repeticiones que sera igual a 15
+
+
+# Instalar y cargar la librería agricolae
+install.packages("agricolae")
+library(agricolae)
+
+# Crear el conjunto de datos
+set.seed(123)  # Para reproducibilidad
+
+# Definir los tratamientos y las repeticiones
+tratamientos <- c(rep(0, 5), rep(50, 5), rep(100, 5))  # 0, 50 y 100 kg/ha
+rendimiento <- c(rnorm(5, mean=10, sd=2), rnorm(5, mean=15, sd=2), rnorm(5, mean=18, sd=2))  # Rendimiento simulado
+
+# Crear el DataFrame
+datos <- data.frame(
+  Tratamiento = factor(tratamientos, levels = c(0, 50, 100)),
+  Rendimiento = rendimiento
+)
+
+# Realizar ANOVA usando la librería agricolae
+modelo_anova <- aov(Rendimiento ~ Tratamiento, data = datos)
+
+# Resumen del modelo ANOVA
+summary(modelo_anova)
+
+# Realizar la prueba de Tukey
+post_hoc <- HSD.test(modelo_anova, "Tratamiento", group = TRUE)
+
+# Mostrar los resultados de la prueba de Tukey
+print(post_hoc)
+
+# Graficar los resultados del ANOVA
+plot(post_hoc)
+
+
+
+## DBCA en factorial
+
+Factor 1  dosis 
